@@ -117,6 +117,43 @@
     line-height: 1.35;
   }
   .big:active { transform: scale(.99); }
+  .featured {
+    background:
+      linear-gradient(180deg, rgba(244, 63, 94, .2), rgba(22, 22, 31, .55)),
+      var(--elev);
+    border-color: rgba(244, 63, 94, .75);
+    border-inline-start-width: 8px;
+    box-shadow: 0 10px 28px rgba(244, 63, 94, .18);
+    margin-bottom: 16px;
+    padding: 18px 14px;
+  }
+  .feat-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .kicker {
+    display: inline-block;
+    background: #f43f5e;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    margin-bottom: 2px;
+  }
+  .feat-sub { font-size: 13px; font-weight: 600; color: #fecdd3; }
+  .cigmeter { border-inline-start: 6px solid #f43f5e; }
+  .cigcount {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fbbf24;
+    line-height: 1;
+    margin: 6px 0;
+  }
+  .pin {
+    background: rgba(244, 63, 94, .1);
+    border: 1px solid rgba(244, 63, 94, .45);
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 12px;
+  }
   .emo { font-size: 28px; line-height: 1; flex: none; }
   .quote {
     border-inline-start: 6px solid #f43f5e;
@@ -222,6 +259,53 @@
 <script>
 const STRATS = [{"k":"flip","e":"🔄","t":"להפוך את זה עליו","col":"#a855f7"},{"k":"rcpt","e":"🧾","t":"לשלוף קבלה מתיק תומר","col":"#22d3ee"},{"k":"fun","e":"😂","t":"לענות בעקיצה","col":"#fbbf24"},{"k":"exc","e":"🙏","t":"תירוץ שאי אפשר להתווכח איתו","col":"#34d399"},{"k":"ko","e":"💀","t":"נוקאאוט","col":"#f43f5e"},{"k":"shut","e":"🛑","t":"לסגור לו את הפה","col":"#fb923c"}];
 const CATS = [{"id":"call","e":"📞","t":"למה לא התקשרתם אליי?","s":{"flip":["גם לך יש טלפון, תומר. מתי אתה התקשרת לאחרונה?","אתה שואל אותנו למה לא התקשרנו, אבל אתה לא התקשרת לאף אחד. אז מי פה הבעיה?","טלפון עובד לשני הכיוונים. בוא נדבר אחרי שתחייג פעם אחת בעצמך."],"rcpt":["התקשרנו אליך ביום שישי 4 פעמים. לא ענית, אבל העלית סטורי מהים באותה שעה.","השיחה האחרונה שיצאה ממך הייתה כדי לבקש טרמפ.","שמת את הטלפון על שקט 'רק לשעה', וזה נשאר ככה שבוע."],"fun":["ניסינו, אבל הקו שלך תפוס עם עצמך.","חשבנו להתקשר, אבל פחדנו להפריע לך לא לענות.","התקשרנו. השיחה עברה ישר לתא הקולי, וגם הוא כבר לא מאמין שתחזור אליה."],"exc":["היינו בעבודה עד מאוחר. אתה, לעומת זאת, היית פנוי ולא התקשרת.","היינו בלי קליטה. אתה היית עם קליטה מלאה ולא ענית.","חיכינו שתחזור אלינו מהפעם הקודמת. עדיין מחכים."],"ko":["התקשרנו 3 פעמים. ענית אחרי יומיים עם 'מי זה?'. אז אל תשאל למה.","אתה מתלונן שלא מתקשרים אליך, ואתה זה שלא עונה. זה נקרא צביעות.","תתקשר אתה פעם אחת, ואז תהיה לך זכות לשאול."],"shut":["גם לך יש טלפון. סוף.","תתקשר אתה.","מי שלא עונה, לא מתלונן."]}},{"id":"invite","e":"🚪","t":"למה לא הזמנתם אותי?","s":{"flip":["הזמנו. אתה ענית 'אולי' ונעלמת. אז מי לא הזמין את מי?","מתי אתה הזמנת אותנו לאחרונה? בוא נתחיל משם.","אתה רוצה שנודיע לך על כל דבר, אבל אתה לא מודיע כשאתה מבטל."],"rcpt":["ההזמנה נשלחה בקבוצה. היא שם, בין 40 המדבקות ששלחת.","ענית 'בטוח מגיע 💪', ובשתיים בלילה שלחת 'אחי נרדמתי'.","בפעם הקודמת שהזמנו אותך, ביטלת 20 דקות לפני."],"fun":["הזמנו אותך. כנראה שה'אולי' שלך הלך לאיבוד בדרך.","אנחנו מזמינים אותך כל פעם. אתה פשוט מגיע רק כשיש אוכל חינם.","שמרנו לך מקום. המקום חיכה יותר ממך."],"exc":["לא היינו בטוחים שתגיע, כי בפעמיים האחרונות ביטלת.","הזמנו את מי שאישר. אתה לא אישרת.","תכננו ברגע האחרון, ואתה ממילא לא עונה ברגע האחרון."],"ko":["הזמנו, אישרת, וביטלת 20 דקות לפני. עכשיו אתה שואל למה לא מזמינים אותך?","אתה לא יכול לבטל ברגע האחרון ואז להתלונן שלא הזמינו אותך.","קודם תוכיח שאתה מגיע, אחר כך תתלונן."],"shut":["הזמנו. אתה לא באת.","תאשר פעם אחת ותגיע.","מי שמבטל, לא שואל."]}},{"id":"noanswer","e":"👻","t":"אתם אף פעם לא עונים לי","s":{"flip":["אתה מתעלם 5 שעות ואז כותב 'מה קורה'. אז מי לא עונה פה?","כמה זמן לקח לך לענות לנו בפעם האחרונה? תבדוק לפני שאתה שואל.","אתה משאיר אותנו על 'נקרא', ואז מתלונן שלא עונים לך."],"rcpt":["התעלמת מההודעה שלנו 5 שעות, ואז כתבת 'מה קורה' כאילו כלום.","ענית על שאלה מלפני שבוע עם '😂' בלבד.","לא ענית בקבוצה, אבל הגבת לסטורי של מישהו אחר תוך דקה."],"fun":["ענינו. כנראה שזה היה בזמן שהיית עסוק בלא לענות.","אנחנו עונים, רק לא בתוך 3 שניות. זה לא מוקד חירום.","ההודעה שלך הגיעה. התשובה שלנו הגיעה. אתה פשוט לא קראת."],"exc":["היינו בעבודה. אתה היית פנוי, וגם אז לקח לך 5 שעות.","ראינו את ההודעה מאוחר. גם לך זה קורה, רק שאנחנו לא עושים מזה דרמה.","ענינו לך בפרטי. תבדוק."],"ko":["אתה המלך של 'נקרא'. אין לך זכות להתלונן על מי שלא עונה.","אתה עונה אחרי יום, ודורש תשובה תוך דקה. תחליט.","לפני שאתה סופר כמה לא ענינו לך, תספור כמה לא ענית לנו."],"shut":["תבדוק קודם את ה'נקרא' שלך.","אתה עונה אחרי 5 שעות. סיימנו.","מי שלא עונה, לא מתלונן."]}},{"id":"initiate","e":"👑","t":"תמיד רק אני זה שיוזם פה","s":{"flip":["יזמת פעם אחת, ואנחנו עדיין שומעים על זה. אז כמה פעמים זה באמת היה?","'מה עושים הערב?' זה לא יוזמה. יוזמה זה לקבוע מקום ושעה ולהגיע.","אתה יוזם הודעה. אנחנו מארגנים, נוסעים ומגיעים. מי פה באמת עושה?"],"rcpt":["'יזמת' כששלחת 'משעמם לי' בקבוצה, וחיכית שמישהו אחר יסדר הכל.","הצעת ללכת לבר, ואז שאלת מי מקפיץ אותך.","יזמת טיול, והשארת את כל התכנון לאחרים."],"fun":["אתה יוזם כמו שעון מעורר: מצלצל, ומישהו אחר צריך לקום.","רשמנו את היוזמה שלך. היא בדף אחד, עם הרבה רווחים.","אתה יוזם, אנחנו מבצעים. אתה יכול להמשיך ליזום."],"exc":["אנחנו יוזמים, אתה פשוט לא שם לב כי אתה לא עונה.","הצענו כמה פעמים, ואתה ביטלת. אז הפסקנו להציע.","השבוע היה עמוס. גם אצלך, כנראה, כי לא שמענו ממך."],"ko":["אתה יוזם, אנחנו מארגנים, ואתה מבטל. אל תקרא לזה יוזמה.","יוזמה זה להגיע. תתחיל מזה.","אם אתה כל כך יוזם, למה כל פעם אנחנו אלה שמחכים לך?"],"shut":["יוזמה זה להגיע.","תארגן פעם אחת עד הסוף.","אתה יוזם, אנחנו מחכים לך. מספיק."]}},{"id":"forgot","e":"💔","t":"שכחתם אותי / לא שלחתם הודעה","s":{"flip":["אי אפשר לשכוח אותך, אתה מזכיר את זה כל יומיים. אבל מתי אתה שלחת לנו הודעה?","אתה לא שלחת הודעה חודש, ועכשיו אנחנו אלה ששכחו?","גם לך יש וואטסאפ. למה ההודעה צריכה לצאת רק מאיתנו?"],"rcpt":["שכחת לגמרי שקבענו, ושאלת 'מה, זה היום?'.","שלחת ברכת יום הולדת יומיים אחרי, עם 'וואי סורי'.","לא שלחת הודעה חודש, ואז כתבת 'מה, שכחתם ממני?'."],"fun":["שכחנו אותך? אתה מופיע בכל שיחה שלנו, בתור הנושא.","שלחנו לך הודעה. היא עדיין מחכה לך ליד ההודעות האחרות שלא ענית עליהן.","לשכוח אותך זה כמו לשכוח את ההתראה בטלפון. אי אפשר."],"exc":["היה שבוע עמוס. גם אצלך, כנראה, כי לא כתבת.","שלחנו בקבוצה. תגלול למעלה.","חשבנו שאתה עסוק, כי לא ענית בפעם הקודמת."],"ko":["אתה שוכח דברים שקבענו, ואז מאשים אותנו ששכחנו אותך.","מי שלא כותב חודש, לא יכול לטעון ששכחו אותו.","תבדוק מי שלח הודעה אחרון לפני שאתה מאשים."],"shut":["גם אתה לא כתבת.","תבדוק את הקבוצה.","מי שלא כותב, לא נשכח. הוא פשוט לא כותב."]}},{"id":"without","e":"🍻","t":"מה, יצאתם בלעדיי?","s":{"flip":["יצאנו? חיכינו לך שעה וחצי. אז מי יצא בלעדי מי?","אמרת 'אני יוצא' ולא יצאת. למה אנחנו צריכים לחכות?","כמה פעמים אתה יצאת בלי להגיד לנו? בוא נספור."],"rcpt":["כתבת 'אני יוצא' כשעוד היית במקלחת.","כתבת '5 דקות ואני שם', והגעת אחרי 50.","הגעת, ישבת 20 דקות בטלפון, והלכת כי 'עייף'."],"fun":["חיכינו לך. בשלב מסוים גם המלצר התחיל לשאול איפה אתה.","אמרת 'אני יוצא' לפני שעה וחצי. חשבנו שאתה הולך ברגל מאילת.","שמרנו לך כיסא. הכיסא הגיע בזמן."],"exc":["חיכינו לך עד השעה שקבענו ועוד חצי שעה. זה יותר ממה שאתה מחכה לנו.","המקום נסגר, ולא יכולנו לחכות יותר.","שלחנו לך איפה אנחנו. יכולת להגיע."],"ko":["יצאנו 'בלעדיך' כי אתה כתבת 'אני יוצא' ועוד היית במקלחת.","אתה מאחר שעה ומתלונן שהתחילו בלעדיך?","מי שמאחר, לא מתלונן על מי שהתחיל."],"shut":["חיכינו. אתה לא הגעת.","תגיע בזמן.","מי שמאחר שעה, לא שואל שאלות."]}},{"id":"available","e":"⏰","t":"אני תמיד זמין ואתם לא","s":{"flip":["זמין? אתה זמין רק כשאף אחד לא צריך אותך.","אם אתה תמיד זמין, למה לא ענית לשיחה ביום שישי?","אתה זמין לסטוריז. לשיחות פחות."],"rcpt":["לא ענית לשיחה, אבל העלית סטורי 'משעמם לי' 2 דקות אחרי.","אמרת 'אני תמיד פנוי', וביטלת 3 פעמים בחודש.","'אני זמין, רק לא היום, וגם לא מחר'."],"fun":["אתה זמין 24/7. רק לא כשמתקשרים אליך.","הזמינות שלך כמו אינטרנט ברכבת: יש לפעמים.","אתה זמין כמו שירות לקוחות: מחכים הרבה, ובסוף לא עונים."],"exc":["אנחנו עובדים. זה לא אומר שאנחנו לא זמינים, זה אומר שיש לנו שעות.","ענינו כשהתפנינו. אתה ענית כשהתחשק לך.","לא היינו זמינים שעתיים. אתה לא היית זמין יומיים."],"ko":["אתה לא עונה לשיחות, ומעלה סטוריז באותו זמן. זה לא נקרא זמין.","אתה ביטלת 3 פעמים החודש, ואתה אומר שאתה תמיד זמין?","זמין זה לענות. תתחיל לענות."],"shut":["זמין זה לענות.","תבדוק את השיחות שלא ענית עליהן.","אתה לא זמין. אתה פשוט אומר שאתה זמין."]}},{"id":"excuses","e":"🎭","t":"אתם רק מחפשים תירוצים","s":{"flip":["אנחנו מחפשים תירוצים? 'הסוללה נגמרה', 'משהו צץ', 'נרדמתי'. של מי הרשימה הזאת?","כשאתה מבטל זה 'משהו צץ'. כשאנחנו לא יכולים זה 'תירוץ'. תסביר.","תבדוק כמה פעמים אתה ביטלת לפני שאתה מדבר על תירוצים."],"rcpt":["כתבת 'הסוללה מתה', ואז העלית 4 סטוריז.","ביטלת 20 דקות לפני בגלל 'משהו צץ'. המשהו היה פלייסטיישן.","'אני בדרך' אצלך אומר שעוד לא התלבשת."],"fun":["למדנו תירוצים ממך. אתה המורה.","יש לך מאגר תירוצים יותר גדול מספר טלפונים.","התירוץ הכי טוב שלך הוא להגיד שאנחנו מתרצים."],"exc":["זה לא תירוץ, זו סיבה. עבדנו עד מאוחר.","אמרנו לך מראש שלא נוכל. זה לא תירוץ, זה עדכון.","אתה מבטל בלי להגיד מראש. אנחנו אומרים מראש."],"ko":["אתה קורא לזה תירוץ כשזה מגיע מאיתנו, ו'משהו צץ' כשזה מגיע ממך.","מי שאומר 'הסוללה מתה' ומעלה סטוריז, לא יכול לדבר על תירוצים.","לפני שאתה מאשים אותנו בתירוצים, תסביר את הביטולים שלך."],"shut":["תבדוק את התירוצים שלך קודם.","זו סיבה, לא תירוץ.","אתה ביטלת יותר. סיימנו."]}},{"id":"nada","e":"🤷","t":"אתם לא זה","s":{"flip":["'אתם לא זה'? אתה לא עושה כלום, אז מה בדיוק אנחנו לא עושים?","אתה אומר 'אתם לא זה' על כל דבר. תגיד פעם אחת מה אתה כן עושה.","אנחנו לא זה? ומה אתה עושה בשביל החברות הזאת?"],"rcpt":["אתה אומר 'אתם לא זה', אבל אתה זה שלא עונה לשיחות.","אתה אומר 'אתם לא זה', ואז מבטל 20 דקות לפני.","אמרת 'אתם לא זה' גם כשהזמנו אותך ולא באת."],"fun":["אנחנו לא זה, אתה לא עונה. כל אחד והבעיה שלו.","'אתם לא זה' זה כל מה שיש לך? תפרט.","אנחנו לא זה, אבל אנחנו כן מגיעים. אתה?"],"exc":["לא עשינו את זה כי לא ידענו שזה חשוב לך. עכשיו אנחנו יודעים, ואתה עדיין לא אומר מה.","היינו עסוקים. זה לא אומר שאנחנו לא זה.","עשינו את זה, אתה פשוט לא ראית."],"ko":["אתה אומר 'אתם לא זה' כי אין לך טיעון אמיתי.","אם אתה רוצה שנהיה 'זה', תתחיל להיות זה בעצמך.","'אתם לא זה' זו לא ביקורת. זה סתם משפט."],"shut":["תגיד מה בדיוק.","ואתה כן?","משפט ריק. תביא עובדות."]}},{"id":"howru","e":"🩺","t":"אתם לא שואלים מה שלומי","s":{"flip":["ומתי אתה שאלת מה שלומנו? בוא נבדוק.","אתה רוצה שישאלו אותך, אבל אתה לא שואל אף אחד.","שאלנו. לא ענית. אז מי לא שואל?"],"rcpt":["שאלנו אותך מה שלומך בשבוע שעבר. ענית אחרי יומיים עם 'סבבה'.","שאלת 'מה קורה' רק כשהיית צריך טרמפ.","לא ענית כששאלנו, ועכשיו אתה אומר שלא שאלנו."],"fun":["שאלנו. השאלה עדיין מחכה לתשובה אצלך.","מה שלומך, תומר? הנה, שאלנו. עכשיו תענה.","אנחנו שואלים. אתה פשוט לא קורא."],"exc":["היה שבוע עמוס לכולנו. זה לא אומר שלא אכפת לנו.","שאלנו בקבוצה. תגלול למעלה.","חשבנו שהכל בסדר, כי לא כתבת כלום."],"ko":["אתה לא שואל אף אחד מה שלומו, ומתלונן שלא שואלים אותך.","שאלנו, ולא ענית. אל תגיד שלא שאלנו.","אם חשוב לך שישאלו, תתחיל לשאול בעצמך."],"shut":["שאלנו. לא ענית.","ואתה שאלת?","מה שלומך? עכשיו תור מישהו אחר."]}},{"id":"plan","e":"📅","t":"אף פעם לא סוגרים איתי תוכניות","s":{"flip":["סוגרים איתך. אתה זה שלא מאשר.","כמה תוכניות אתה סגרת איתנו? תספור.","אי אפשר לסגור איתך, כי אתה עונה 'אולי' על הכל."],"rcpt":["סגרנו איתך, ואתה שינית את המקום 3 פעמים ובסוף לא באת.","ענית 'אולי' ונעלמת עד שהתוכנית נגמרה.","סגרנו לשבת, ואתה ביטלת בשישי בלילה."],"fun":["לסגור איתך תוכנית זה כמו לסגור עסקה בלי חתימה.","אנחנו סוגרים, אתה פותח מחדש.","התוכנית סגורה. אתה פשוט לא הגעת לפתיחה."],"exc":["סגרנו עם מי שענה. אתה לא ענית.","ניסינו לסגור איתך, ולא קיבלנו תשובה ברורה.","התוכנית נסגרה ברגע האחרון, ואתה לא היית זמין."],"ko":["אי אפשר לסגור איתך, כי אתה מבטל אחרי שסוגרים.","אתה עונה 'אולי', ואז מתלונן שלא סוגרים איתך.","תאשר פעם אחת ותגיע, ואז תתלונן."],"shut":["תענה 'כן' פעם אחת.","סגרנו. אתה ביטלת.","מי שעונה 'אולי', לא סוגר כלום."]}}];
+const CIG = {
+  id: "cigs",
+  e: "🚬",
+  t: "אפשר סיגריה?",
+  lines: [
+    { id: "ask", t: "אפשר סיגריה?", s: {
+      flip: ["אפשר סיגריה? אפשר גם לקנות. מתי פעם אחרונה שקנית?", "יש לך שתי ידיים וקיוסק בדרך. למה השאלה הזאת מגיעה אליי?", "אתה שואל 'אפשר' כאילו זו בקשה חדשה. זה כבר מנוי."],
+      rcpt: ["אתה חייב לי כבר קרטון.", "בשבוע שעבר לקחת שלוש, 'רק עד שנגיע'. עדיין לא הגעת.", "רשמתי. זו הסיגריה הרביעית הערב, והחבילה הייתה חדשה."],
+      fun: ["אפשר. בתשלום. מזומן, ביט, או קרטון מראש.", "החנות סגורה. בעל הבית זה אתה, והוא אף פעם לא מביא סחורה.", "יש לך מנוי חינם אצלי. הביטול מתחיל בקנייה אחת."],
+      exc: ["נגמר לי. מוזר, כי לפני שעה הייתה חבילה מלאה.", "שמרתי את האחרונה לדרך. אתה בדרך לקנות, נכון?", "אין לי מצית ואין לי סיגריה. יש לי חשבון."],
+      ko: ["אתה חייב לי קרטון, אז לא. אי אפשר.", "'אפשר סיגריה' זו לא שיחה. זו גבייה.", "מי שלוקח כל פעם ולא מחזיר, לא שואל 'אפשר'."],
+      shut: ["לא. תקנה.", "החוב קודם.", "די. קופסה עליך."]
+    } },
+    { id: "forgot", t: "שכחתי את הסיגריות", s: {
+      flip: ["שכחת? אתה שוכח אותן בכל פעם שיש מישהו עם קופסה.", "הזיכרון שלך עובד מצוין כשצריך לבקש. נגמר כשצריך לקנות.", "אף אחד לא שוכח ארנק. סיגריות אתה שוכח רק לידי."],
+      rcpt: ["שכחת גם שלשום, וגם בשישי. זה דפוס, לא פדיחה.", "בפעם הקודמת 'שכחת', ואז עישנת שלוש משלי ברצף.", "שכחת את הסיגריות. לבקש לא שכחת."],
+      fun: ["הזיכרון שלך אלרגי לקופה.", "שכחת אותן בבית, אצלי, ואצל כל מי שמעשן. הן בביטוח.", "יש לך שכחת-סיגריות סלקטיבית. היא תוקפת רק כשיש לי קופסה."],
+      exc: ["גם לי נגמר. הפעם שנינו קונים.", "שמרתי את מה שנשאר, כי ידעתי ש'שכחת'.", "אין לי מה לתת. יש קיוסק שם."],
+      ko: ["אתה לא שוכח. אתה מגיע בלי, כי מישהו אחר תמיד סוגר את הפינה.", "שכחת פעם אחת, זה קורה. שכחת כל יציאה, זה מקצוע.", "תפסיק לשכוח על חשבוני."],
+      shut: ["אז תיזכר לקנות.", "לא שכחת. נגמר לך התירוץ.", "קיוסק. עכשיו."]
+    } },
+    { id: "buy", t: "אני בדיוק הולך לקנות", s: {
+      flip: ["אתה 'בדיוק הולך לקנות' מאז 2023.", "בדיוק הולך? אתה בדיוק עומד ומחכה שאפתח את הקופסה.", "הליכה לקנות לוקחת חמש דקות. אצלך היא לוקחת את כל הערב."],
+      rcpt: ["אמרת את המשפט הזה ביום שלישי. היום חמישי. עדיין 'בדיוק'.", "בפעם הקודמת הלכת 'לקנות' וחזרת עם בקשה נוספת.", "שלוש פעמים השבוע 'בדיוק הולך'. אפס קופסאות."],
+      fun: ["ההליכה הזאת יותר ארוכה מכל תור שראיתי.", "יש לך ווייז להליכה הזאת? כי היא לא מגיעה.", "אתה הולך לקנות כמו שאני הולך להתעשר. בתיאוריה."],
+      exc: ["לך לקנות עכשיו, ואז נדליק.", "אני מחכה שתחזור עם קופסה. בינתיים אין.", "אין לי מיותר. הקנייה עליך, כמו שאמרת."],
+      ko: ["מי שהולך לקנות חוזר עם קופסה. אתה חוזר עם משפט.", "תפסיק להכריז. תחזור עם סחורה.", "'בדיוק' אצלך אומר 'אף פעם'."],
+      shut: ["יאללה, לך לקנות.", "בלי קופסה אין שיחה.", "אז לך. עכשיו."]
+    } },
+    { id: "car", t: "זה נמצא באוטו", s: {
+      flip: ["אם הן באוטו, לך לאוטו. למה אתה אצלי בכיס?", "האוטו קרוב יותר מהחנות, ועדיין באת אליי.", "כל פעם הן 'באוטו'. אף פעם אתה לא באוטו."],
+      rcpt: ["בפעם הקודמת גם 'באוטו'. ישבנו באוטו. לא היו.", "אמרת שהן באוטו, ואז עישנת שתיים משלי בדרך אליו.", "האוטו שמע את המשפט הזה יותר ממני. עדיין אין שם קופסה."],
+      fun: ["האוטו שלך חנות סיגריות? כבר חודש הן שם.", "תן לי כתובת של האוטו, אזמין משם.", "הרכב עם מלאי, ואתה עם ידיים ריקות. לוגיסטיקה מרשימה."],
+      exc: ["אז תביא מהאוטו. אני לא שירות משלוחים.", "אין לי פה. יש לך שם. הולכים לשם.", "נגמר לי בדיוק כשהמלאי שלך באוטו."],
+      ko: ["או שהן באוטו ואתה הולך, או שאין. תפסיק למכור לי סיפור.", "אם הן באוטו ואתה פה, בחרת לבקש במקום ללכת.", "חודש שהן 'באוטו'. האוטו כבר גובה שכירות."],
+      shut: ["לך לאוטו.", "החנות סגורה. הרכב שלך פתוח.", "באוטו. לא אצלי."]
+    } },
+    { id: "give", t: "נו תביא", s: {
+      flip: ["'נו תביא' זה לא קסם. תביא אתה.", "נו תביא קופסה פעם אחת, ואז נדבר ב'נו'.", "אתה מזרז אותי לתת לך משהו שלי. תזרז את עצמך לקופה."],
+      rcpt: ["אתה חייב לי כבר קרטון, ועוד אומר 'נו תביא'.", "'נו תביא' נאמר הערב ארבע פעמים. הקופסה ירדה בחצי.", "רשמתי גם את ה'נו'. הוא לא מקזז את החוב."],
+      fun: ["נו תביא ארנק. אני אחכה.", "'נו' לא עובר בקופה. ניסיתי.", "ה'נו' שלך שווה סיגריה. החוב שווה קרטון. בוא נאזן."],
+      exc: ["אין מה להביא. נגמר.", "אני לא מביא. אתה הולך לקנות, זוכר?", "האחרונה שמורה. ה'נו' לא פותח אותה."],
+      ko: ["מי שחייב לא מזרז את בעל החוב.", "נו תביא כסף לקופסה. עד אז, לא.", "'נו תביא' אחרי קרטון חוב זה כבר לא בקשה."],
+      shut: ["לא מביא.", "נו תקנה.", "בלי 'נו'. עם קופה."]
+    } }
+  ]
+};
 const pick = (a, not) => {
   const b = a.length > 1 && not !== undefined ? a.filter((x) => x !== not) : a;
   return b[Math.floor(Math.random() * b.length)];
@@ -229,15 +313,19 @@ const pick = (a, not) => {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const wa = (s) => "https://wa.me/?text=" + encodeURIComponent(s);
 const accents = ["#f43f5e", "#a855f7", "#22d3ee", "#fbbf24"];
+const isCig = () => !!(state.cat && state.cat.id === "cigs");
+const active = () => state.line || state.cat;
 
 const state = {
   tab: "main",
   cat: null,
+  line: null,
   st: null,
   ans: "",
   q: "",
   toast: "",
   cnt: (() => { try { return JSON.parse(localStorage.getItem("tomer-cnt") || "{}"); } catch { return {}; } })(),
+  cigs: (() => { try { return Number(localStorage.getItem("tomer-cigs") || "0") || 0; } catch { return 0; } })(),
   pop: ""
 };
 let toastT;
@@ -279,11 +367,36 @@ function plus(id) {
   clearTimeout(popT);
   popT = setTimeout(() => { state.pop = ""; render(); }, 420);
 }
-function choose(cat, st) {
-  state.st = st;
-  state.ans = pick(cat.s[st.k]);
+function cigPlus(delta) {
+  state.cigs = Math.max(0, (state.cigs || 0) + delta);
+  try { localStorage.setItem("tomer-cigs", String(state.cigs)); } catch {}
+  state.pop = "cigs-debt";
   render();
-  try { window.scrollTo(0, 0); } catch {}
+  clearTimeout(popT);
+  popT = setTimeout(() => { state.pop = ""; render(); }, 420);
+}
+function cigHint(n) {
+  if (!n) return "אפס. תן לזה דקה.";
+  const cartons = Math.floor(n / 200);
+  const packs = Math.floor((n % 200) / 20);
+  const singles = n % 20;
+  const bits = [];
+  if (cartons) bits.push(cartons === 1 ? "קרטון שלם" : cartons + " קרטונים");
+  if (packs) bits.push(packs === 1 ? "קופסה" : packs + " קופסאות");
+  if (singles === 1) bits.push("עוד סיגריה");
+  else if (singles) bits.push("עוד " + singles + " סיגריות");
+  return bits.join(" · ");
+}
+function featSub() {
+  const n = state.cigs || 0;
+  if (n === 1) return "חייב כבר סיגריה אחת";
+  if (n) return "חייב כבר " + n + " סיגריות";
+  return "הקטגוריה הראשית · בוחרים את התירוץ המדויק";
+}
+function cigMeter() {
+  const n = state.cigs || 0;
+  const popped = state.pop === "cigs-debt" ? " popnum" : "";
+  return '<div class="card cigmeter"><div class="board-title">🚬 מונה הסיגריות שתומר חייב</div><div class="cigcount' + popped + '">' + n + '</div><div class="note">' + esc(cigHint(n)) + '</div><div class="actions"><button type="button" class="btn plus" data-act="cigplus">עוד סיגריה +1</button></div><div class="note">הספירה נשמרת רק במכשיר שלך.</div></div>';
 }
 function results() {
   const s = state.q.trim();
@@ -292,11 +405,21 @@ function results() {
   CATS.forEach((c) => STRATS.forEach((x) => c.s[x.k].forEach((a) => {
     if (a.includes(s) || c.t.includes(s)) o.push({ c, st: x, s: a });
   })));
+  CIG.lines.forEach((line) => STRATS.forEach((x) => line.s[x.k].forEach((a) => {
+    if (a.includes(s) || line.t.includes(s) || CIG.t.includes(s)) o.push({ c: { id: CIG.id, e: CIG.e, t: line.t }, st: x, s: a, group: CIG.t });
+  })));
   return o;
 }
 function actions(s, more) {
   const moreBtn = more ? '<button type="button" class="btn more" data-act="more">🔀 עוד אחת</button>' : "";
   return '<div class="actions"><button type="button" class="btn copy" data-act="copy" data-text="' + esc(s) + '">📋 העתק</button><a class="btn wa" href="' + esc(wa(s)) + '">שלח בוואטסאפ</a>' + moreBtn + "</div>";
+}
+function boardRow(c, rankHtml, pinned) {
+  const cnt = state.cnt;
+  const n = cnt[c.id] || 0;
+  const popped = state.pop === c.id;
+  const max = Math.max(1, ...CATS.map((x) => cnt[x.id] || 0), cnt.cigs || 0);
+  return '<div class="' + (pinned ? "pin" : "") + '" style="margin:10px 0"><div class="brow"><span class="rank">' + rankHtml + '</span><span class="name">' + c.e + " " + esc(c.t) + '</span><span class="num' + (popped ? " popnum" : "") + '">' + n + '</span><button type="button" class="btn plus tiny' + (popped ? " pop" : "") + '" data-act="plus" data-id="' + esc(c.id) + '">+1</button></div><div class="track"><div class="fill" style="width:' + (n / max * 100) + '%"></div></div></div>';
 }
 function render() {
   const qEl = document.getElementById("q");
@@ -314,15 +437,28 @@ function render() {
 
   if (tab === "main" && !state.cat) {
     body += '<div class="prompt">מה תומר אמר עכשיו?</div>';
+    body += '<button type="button" class="big featured" style="--accent:#f43f5e" data-act="cigs"><span class="emo">🚬</span><span class="feat-copy"><span class="kicker">הכי חשוב</span><span>"אפשר סיגריה?"</span><span class="feat-sub">' + esc(featSub()) + "</span></span></button>";
     CATS.forEach((c, i) => {
       body += '<button type="button" class="big" style="--accent:' + accents[i % 4] + '" data-act="cat" data-id="' + esc(c.id) + '"><span class="emo">' + c.e + '</span><span>"' + esc(c.t) + '"</span></button>';
     });
   }
 
-  if (tab === "main" && state.cat && !state.st) {
-    const cat = state.cat;
+  if (tab === "main" && isCig() && !state.line) {
     body += '<button type="button" class="btn back" data-act="back-cats">→ חזרה למה שהוא אמר</button>';
-    body += '<div class="card quote">תומר: <b>"' + esc(cat.t) + '"</b></div>';
+    body += '<div class="card quote" style="border-inline-start-color:#f43f5e">תומר: <b>"אפשר סיגריה?"</b></div>';
+    body += '<div class="prompt">איזה משפט הוא זרק עכשיו?</div>';
+    CIG.lines.forEach((line, i) => {
+      body += '<button type="button" class="big" style="--accent:' + accents[i % 4] + '" data-act="line" data-id="' + esc(line.id) + '"><span class="emo">🚬</span><span>"' + esc(line.t) + '"</span></button>';
+    });
+    body += cigMeter();
+  }
+
+  if (tab === "main" && state.cat && !state.st && (!isCig() || state.line)) {
+    const src = active();
+    const backAct = state.line ? "back-lines" : "back-cats";
+    const backLabel = state.line ? "חזרה לתירוץ שלו" : "חזרה למה שהוא אמר";
+    body += '<button type="button" class="btn back" data-act="' + backAct + '">→ ' + backLabel + "</button>";
+    body += '<div class="card quote">תומר: <b>"' + esc(src.t) + '"</b></div>';
     body += '<div class="prompt">איך יוצאים מזה?</div>';
     STRATS.forEach((s) => {
       body += '<button type="button" class="big" style="--accent:' + s.col + '" data-act="strat" data-k="' + s.k + '"><span class="emo">' + s.e + "</span><span>" + esc(s.t) + "</span></button>";
@@ -331,45 +467,47 @@ function render() {
 
   if (tab === "main" && state.cat && state.st) {
     const cat = state.cat;
+    const src = active();
     const st = state.st;
     const popped = state.pop === cat.id ? " pop" : "";
+    const debtPop = state.pop === "cigs-debt" ? " pop" : "";
     body += '<button type="button" class="btn back" data-act="back-strats">→ חזרה לאפשרויות</button>';
-    body += '<div class="meta">תומר: "' + esc(cat.t) + '"</div>';
+    body += '<div class="meta">תומר: "' + esc(src.t) + '"</div>';
+    if (state.line) body += '<div class="meta">🚬 ' + esc(CIG.t) + "</div>";
     body += '<div class="strat" style="color:' + st.col + '">' + st.e + " " + esc(st.t) + "</div>";
     body += '<div class="card answer" style="--accent:' + st.col + '">' + esc(state.ans) + "</div>";
     body += actions(state.ans, true);
     body += '<div class="row">';
     body += '<button type="button" class="btn plus' + popped + '" data-act="plus" data-id="' + esc(cat.id) + '">תומר שוב אמר את זה +1 (' + (cnt[cat.id] || 0) + ")</button>";
+    if (isCig()) body += '<button type="button" class="btn plus' + debtPop + '" data-act="cigplus">סיגריה לחוב +1 (' + (state.cigs || 0) + ")</button>";
     body += '<button type="button" class="btn ghost" data-act="home">להתחלה</button>';
     body += "</div>";
   }
 
   if (tab === "more") {
     const res = results();
-    body += '<input id="q" class="search" value="' + esc(state.q) + '" placeholder="🔍 חיפוש: התקשרת, סטורי, ביטלת..." autocomplete="off">';
+    body += '<input id="q" class="search" value="' + esc(state.q) + '" placeholder="🔍 חיפוש: סיגריה, סטורי, ביטלת..." autocomplete="off">';
     if (state.q.trim()) {
       body += '<div class="card"><div style="font-weight:700;margin-bottom:4px">' + (res.length ? res.length + " תוצאות" : "אין תוצאות") + "</div>";
       res.forEach((x) => {
+        const tag = x.group
+          ? x.c.e + " " + esc(x.group) + ' · "' + esc(x.c.t) + '" · ' + x.st.e + " " + esc(x.st.t)
+          : x.c.e + ' "' + esc(x.c.t) + '" · ' + x.st.e + " " + esc(x.st.t);
         body += '<div class="hit" style="--accent:' + x.st.col + '">';
-        body += '<div class="tag" style="color:' + x.st.col + '">' + x.c.e + ' "' + esc(x.c.t) + '" · ' + x.st.e + " " + esc(x.st.t) + "</div>";
+        body += '<div class="tag" style="color:' + x.st.col + '">' + tag + "</div>";
         body += '<div class="line">' + esc(x.s) + "</div>";
         body += actions(x.s, false);
         body += "</div>";
       });
       body += "</div>";
     }
+    body += cigMeter();
     const board = CATS.slice().sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0));
-    const max = Math.max(1, ...CATS.map((c) => cnt[c.id] || 0));
     body += '<div class="card"><div class="board-title">📊 מדד התלונות</div>';
+    body += boardRow(CIG, "🚬", true);
     board.forEach((c, i) => {
       const n = cnt[c.id] || 0;
-      const popped = state.pop === c.id;
-      body += '<div style="margin:10px 0"><div class="brow">';
-      body += '<span class="rank">' + (i === 0 && n > 0 ? "🏆" : String(i + 1)) + "</span>";
-      body += '<span class="name">' + c.e + " " + esc(c.t) + "</span>";
-      body += '<span class="num' + (popped ? " popnum" : "") + '">' + n + "</span>";
-      body += '<button type="button" class="btn plus tiny' + (popped ? " pop" : "") + '" data-act="plus" data-id="' + esc(c.id) + '">+1</button>';
-      body += '</div><div class="track"><div class="fill" style="width:' + (n / max * 100) + '%"></div></div></div>';
+      body += boardRow(c, (i === 0 && n > 0 ? "🏆" : String(i + 1)), false);
     });
     body += '<div class="note">הספירה נשמרת רק במכשיר שלך.</div></div>';
   }
@@ -390,8 +528,24 @@ app.addEventListener("click", (e) => {
   if (!el) return;
   const act = el.dataset.act;
   if (act === "tab") { state.tab = el.dataset.tab; render(); return; }
+  if (act === "cigs") {
+    state.cat = CIG;
+    state.line = null;
+    state.st = null;
+    render();
+    try { window.scrollTo(0, 0); } catch {}
+    return;
+  }
+  if (act === "line") {
+    state.line = CIG.lines.find((l) => l.id === el.dataset.id) || null;
+    state.st = null;
+    render();
+    try { window.scrollTo(0, 0); } catch {}
+    return;
+  }
   if (act === "cat") {
     state.cat = CATS.find((c) => c.id === el.dataset.id) || null;
+    state.line = null;
     state.st = null;
     render();
     try { window.scrollTo(0, 0); } catch {}
@@ -399,19 +553,28 @@ app.addEventListener("click", (e) => {
   }
   if (act === "strat") {
     const st = STRATS.find((s) => s.k === el.dataset.k);
-    if (state.cat && st) choose(state.cat, st);
+    const src = active();
+    if (src && src.s && st) {
+      state.st = st;
+      state.ans = pick(src.s[st.k]);
+      render();
+      try { window.scrollTo(0, 0); } catch {}
+    }
     return;
   }
-  if (act === "back-cats") { state.cat = null; render(); return; }
+  if (act === "back-cats") { state.cat = null; state.line = null; state.st = null; render(); return; }
+  if (act === "back-lines") { state.line = null; state.st = null; render(); return; }
   if (act === "back-strats") { state.st = null; render(); return; }
-  if (act === "home") { state.cat = null; state.st = null; render(); try { window.scrollTo(0, 0); } catch {} return; }
+  if (act === "home") { state.cat = null; state.line = null; state.st = null; render(); try { window.scrollTo(0, 0); } catch {} return; }
   if (act === "more") {
-    if (state.cat && state.st) state.ans = pick(state.cat.s[state.st.k], state.ans);
+    const src = active();
+    if (src && state.st) state.ans = pick(src.s[state.st.k], state.ans);
     render();
     return;
   }
   if (act === "copy") { copyText(el.dataset.text || ""); return; }
   if (act === "plus") { plus(el.dataset.id); return; }
+  if (act === "cigplus") { cigPlus(1); return; }
 });
 app.addEventListener("input", (e) => {
   if (e.target.id !== "q") return;
@@ -419,6 +582,7 @@ app.addEventListener("input", (e) => {
   render();
 });
 render();
+
 </script>
 </body>
 </html>
