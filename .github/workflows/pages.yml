@@ -1,11 +1,9 @@
 name: Deploy Tomer site
 
+# Pages is not enabled on this repo, so this does not run on push.
+# After an admin turns on GitHub Pages with "GitHub Actions" as the source,
+# run this workflow manually. It publishes the tomer/ folder.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "tomer/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
