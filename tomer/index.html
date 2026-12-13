@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#09090f">
+<meta name="description" content="תשובות מוכנות לכל מה שתומר אומר. בוחרים מה הוא אמר, בוחרים איך יוצאים מזה, ומעתיקים או שולחים בוואטסאפ.">
+<meta property="og:title" content="מערכת ההגנה נגד תומר">
+<meta property="og:description" content="תשובות מוכנות לכל מה שתומר אומר. בוחרים מה הוא אמר, בוחרים איך יוצאים מזה, ומעתיקים או שולחים בוואטסאפ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://yamhadar2003-coder.github.io/cryam-printer/">
+<meta property="og:image" content="https://yamhadar2003-coder.github.io/cryam-printer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>מערכת ההגנה נגד תומר</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090f'/%3E%3Cpath d='M32 8l18 7v15c0 12-8 20-18 24C22 50 14 42 14 30V15z' fill='none' stroke='%23a855f7' stroke-width='4'/%3E%3Cpath d='M24 32l6 6 12-14' fill='none' stroke='%2322d3ee' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090f;
+    --elev: #16161f;
+    --subtle: #101018;
+    --border: #2c2c40;
+    --border-strong: #45455f;
+    --text: #f6f6fb;
+    --text-2: #b7b7cc;
+    --text-3: #8b8ba3;
+    --fill-2: #2a2a3c;
+    --font: "Heebo", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    font-family: var(--font);
+    background:
+      radial-gradient(1000px 420px at 80% -10%, rgba(244, 63, 94, .22), transparent 55%),
+      radial-gradient(900px 480px at 10% -20%, rgba(168, 85, 247, .28), transparent 50%),
+      radial-gradient(700px 380px at 50% 120%, rgba(34, 211, 238, .08), transparent 45%),
+      var(--bg);
+  }
+  button, input { font-family: inherit; }
+  button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 14px calc(80px + env(safe-area-inset-bottom));
+  }
+  .hero { text-align: center; padding: 12px 0 14px; }
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #f43f5e, #a855f7, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--text-2); margin: 6px 0 0; font-size: 16px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .prompt { font-size: 20px; font-weight: 800; margin: 0 0 12px; }
+  .card {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.tab { flex: 1; }
+  .btn.on { background: #a855f7; color: #fff; }
+  .btn.off { background: var(--fill-2); color: var(--text); }
+  .btn.back { background: var(--fill-2); color: var(--text); margin-bottom: 12px; }
+  .btn.copy { background: #22d3ee; color: #000; }
+  .btn.wa { background: #25d366; color: #052e16; min-width: 150px; }
+  .btn.more { background: #fbbf24; color: #000; }
+  .btn.plus { background: #a855f7; color: #fff; }
+  .btn.ghost { background: var(--fill-2); color: var(--text); }
+  .btn.tiny { padding: 6px 10px; font-size: 13px; }
+  .big {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: right;
+    background: var(--elev);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-inline-start: 6px solid var(--accent, #a855f7);
+    border-radius: 16px;
+    padding: 16px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0 0 10px;
+    line-height: 1.35;
+  }
+  .big:active { transform: scale(.99); }
+  .emo { font-size: 28px; line-height: 1; flex: none; }
+  .quote {
+    border-inline-start: 6px solid #f43f5e;
+    font-size: 18px;
+  }
+  .meta { color: var(--text-2); font-size: 15px; }
+  .strat {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+  .answer {
+    border-inline-start: 6px solid var(--accent, #a855f7);
+    font-size: 22px;
+    line-height: 1.45;
+    font-weight: 600;
+    padding: 18px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--subtle);
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .search:focus { outline: 2px solid #a855f7; border-color: transparent; }
+  .hit {
+    border-inline-start: 4px solid var(--accent, #a855f7);
+    padding: 8px 10px;
+    margin: 8px 0;
+    background: var(--subtle);
+    border-radius: 10px;
+  }
+  .hit .tag { font-size: 12px; font-weight: 700; }
+  .hit .line { font-size: 16px; margin: 4px 0; }
+  .board-title { font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+  .brow { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .brow .name { flex: 1; }
+  .rank { width: 22px; text-align: center; flex: none; }
+  .num { font-weight: 700; color: #fbbf24; display: inline-block; }
+  .track { background: var(--subtle); border-radius: 99px; height: 8px; margin-top: 4; overflow: hidden; }
+  .fill {
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #f43f5e, #a855f7);
+    transition: width .3s;
+  }
+  .note { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+  .toast {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #22d3ee;
+    color: #000;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    z-index: 9;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+  @keyframes bump {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  @keyframes bumpnum {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+  }
+  .pop { animation: bump .4s ease; }
+  .popnum { animation: bumpnum .4s ease; }
+  button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const STRATS = [{"k":"flip","e":"🔄","t":"להפוך את זה עליו","col":"#a855f7"},{"k":"rcpt","e":"🧾","t":"לשלוף קבלה מתיק תומר","col":"#22d3ee"},{"k":"fun","e":"😂","t":"לענות בעקיצה","col":"#fbbf24"},{"k":"exc","e":"🙏","t":"תירוץ שאי אפשר להתווכח איתו","col":"#34d399"},{"k":"ko","e":"💀","t":"נוקאאוט","col":"#f43f5e"},{"k":"shut","e":"🛑","t":"לסגור לו את הפה","col":"#fb923c"}];
+const CATS = [{"id":"call","e":"📞","t":"למה לא התקשרתם אליי?","s":{"flip":["גם לך יש טלפון, תומר. מתי אתה התקשרת לאחרונה?","אתה שואל אותנו למה לא התקשרנו, אבל אתה לא התקשרת לאף אחד. אז מי פה הבעיה?","טלפון עובד לשני הכיוונים. בוא נדבר אחרי שתחייג פעם אחת בעצמך."],"rcpt":["התקשרנו אליך ביום שישי 4 פעמים. לא ענית, אבל העלית סטורי מהים באותה שעה.","השיחה האחרונה שיצאה ממך הייתה כדי לבקש טרמפ.","שמת את הטלפון על שקט 'רק לשעה', וזה נשאר ככה שבוע."],"fun":["ניסינו, אבל הקו שלך תפוס עם עצמך.","חשבנו להתקשר, אבל פחדנו להפריע לך לא לענות.","התקשרנו. השיחה עברה ישר לתא הקולי, וגם הוא כבר לא מאמין שתחזור אליה."],"exc":["היינו בעבודה עד מאוחר. אתה, לעומת זאת, היית פנוי ולא התקשרת.","היינו בלי קליטה. אתה היית עם קליטה מלאה ולא ענית.","חיכינו שתחזור אלינו מהפעם הקודמת. עדיין מחכים."],"ko":["התקשרנו 3 פעמים. ענית אחרי יומיים עם 'מי זה?'. אז אל תשאל למה.","אתה מתלונן שלא מתקשרים אליך, ואתה זה שלא עונה. זה נקרא צביעות.","תתקשר אתה פעם אחת, ואז תהיה לך זכות לשאול."],"shut":["גם לך יש טלפון. סוף.","תתקשר אתה.","מי שלא עונה, לא מתלונן."]}},{"id":"invite","e":"🚪","t":"למה לא הזמנתם אותי?","s":{"flip":["הזמנו. אתה ענית 'אולי' ונעלמת. אז מי לא הזמין את מי?","מתי אתה הזמנת אותנו לאחרונה? בוא נתחיל משם.","אתה רוצה שנודיע לך על כל דבר, אבל אתה לא מודיע כשאתה מבטל."],"rcpt":["ההזמנה נשלחה בקבוצה. היא שם, בין 40 המדבקות ששלחת.","ענית 'בטוח מגיע 💪', ובשתיים בלילה שלחת 'אחי נרדמתי'.","בפעם הקודמת שהזמנו אותך, ביטלת 20 דקות לפני."],"fun":["הזמנו אותך. כנראה שה'אולי' שלך הלך לאיבוד בדרך.","אנחנו מזמינים אותך כל פעם. אתה פשוט מגיע רק כשיש אוכל חינם.","שמרנו לך מקום. המקום חיכה יותר ממך."],"exc":["לא היינו בטוחים שתגיע, כי בפעמיים האחרונות ביטלת.","הזמנו את מי שאישר. אתה לא אישרת.","תכננו ברגע האחרון, ואתה ממילא לא עונה ברגע האחרון."],"ko":["הזמנו, אישרת, וביטלת 20 דקות לפני. עכשיו אתה שואל למה לא מזמינים אותך?","אתה לא יכול לבטל ברגע האחרון ואז להתלונן שלא הזמינו אותך.","קודם תוכיח שאתה מגיע, אחר כך תתלונן."],"shut":["הזמנו. אתה לא באת.","תאשר פעם אחת ותגיע.","מי שמבטל, לא שואל."]}},{"id":"noanswer","e":"👻","t":"אתם אף פעם לא עונים לי","s":{"flip":["אתה מתעלם 5 שעות ואז כותב 'מה קורה'. אז מי לא עונה פה?","כמה זמן לקח לך לענות לנו בפעם האחרונה? תבדוק לפני שאתה שואל.","אתה משאיר אותנו על 'נקרא', ואז מתלונן שלא עונים לך."],"rcpt":["התעלמת מההודעה שלנו 5 שעות, ואז כתבת 'מה קורה' כאילו כלום.","ענית על שאלה מלפני שבוע עם '😂' בלבד.","לא ענית בקבוצה, אבל הגבת לסטורי של מישהו אחר תוך דקה."],"fun":["ענינו. כנראה שזה היה בזמן שהיית עסוק בלא לענות.","אנחנו עונים, רק לא בתוך 3 שניות. זה לא מוקד חירום.","ההודעה שלך הגיעה. התשובה שלנו הגיעה. אתה פשוט לא קראת."],"exc":["היינו בעבודה. אתה היית פנוי, וגם אז לקח לך 5 שעות.","ראינו את ההודעה מאוחר. גם לך זה קורה, רק שאנחנו לא עושים מזה דרמה.","ענינו לך בפרטי. תבדוק."],"ko":["אתה המלך של 'נקרא'. אין לך זכות להתלונן על מי שלא עונה.","אתה עונה אחרי יום, ודורש תשובה תוך דקה. תחליט.","לפני שאתה סופר כמה לא ענינו לך, תספור כמה לא ענית לנו."],"shut":["תבדוק קודם את ה'נקרא' שלך.","אתה עונה אחרי 5 שעות. סיימנו.","מי שלא עונה, לא מתלונן."]}},{"id":"initiate","e":"👑","t":"תמיד רק אני זה שיוזם פה","s":{"flip":["יזמת פעם אחת, ואנחנו עדיין שומעים על זה. אז כמה פעמים זה באמת היה?","'מה עושים הערב?' זה לא יוזמה. יוזמה זה לקבוע מקום ושעה ולהגיע.","אתה יוזם הודעה. אנחנו מארגנים, נוסעים ומגיעים. מי פה באמת עושה?"],"rcpt":["'יזמת' כששלחת 'משעמם לי' בקבוצה, וחיכית שמישהו אחר יסדר הכל.","הצעת ללכת לבר, ואז שאלת מי מקפיץ אותך.","יזמת טיול, והשארת את כל התכנון לאחרים."],"fun":["אתה יוזם כמו שעון מעורר: מצלצל, ומישהו אחר צריך לקום.","רשמנו את היוזמה שלך. היא בדף אחד, עם הרבה רווחים.","אתה יוזם, אנחנו מבצעים. אתה יכול להמשיך ליזום."],"exc":["אנחנו יוזמים, אתה פשוט לא שם לב כי אתה לא עונה.","הצענו כמה פעמים, ואתה ביטלת. אז הפסקנו להציע.","השבוע היה עמוס. גם אצלך, כנראה, כי לא שמענו ממך."],"ko":["אתה יוזם, אנחנו מארגנים, ואתה מבטל. אל תקרא לזה יוזמה.","יוזמה זה להגיע. תתחיל מזה.","אם אתה כל כך יוזם, למה כל פעם אנחנו אלה שמחכים לך?"],"shut":["יוזמה זה להגיע.","תארגן פעם אחת עד הסוף.","אתה יוזם, אנחנו מחכים לך. מספיק."]}},{"id":"forgot","e":"💔","t":"שכחתם אותי / לא שלחתם הודעה","s":{"flip":["אי אפשר לשכוח אותך, אתה מזכיר את זה כל יומיים. אבל מתי אתה שלחת לנו הודעה?","אתה לא שלחת הודעה חודש, ועכשיו אנחנו אלה ששכחו?","גם לך יש וואטסאפ. למה ההודעה צריכה לצאת רק מאיתנו?"],"rcpt":["שכחת לגמרי שקבענו, ושאלת 'מה, זה היום?'.","שלחת ברכת יום הולדת יומיים אחרי, עם 'וואי סורי'.","לא שלחת הודעה חודש, ואז כתבת 'מה, שכחתם ממני?'."],"fun":["שכחנו אותך? אתה מופיע בכל שיחה שלנו, בתור הנושא.","שלחנו לך הודעה. היא עדיין מחכה לך ליד ההודעות האחרות שלא ענית עליהן.","לשכוח אותך זה כמו לשכוח את ההתראה בטלפון. אי אפשר."],"exc":["היה שבוע עמוס. גם אצלך, כנראה, כי לא כתבת.","שלחנו בקבוצה. תגלול למעלה.","חשבנו שאתה עסוק, כי לא ענית בפעם הקודמת."],"ko":["אתה שוכח דברים שקבענו, ואז מאשים אותנו ששכחנו אותך.","מי שלא כותב חודש, לא יכול לטעון ששכחו אותו.","תבדוק מי שלח הודעה אחרון לפני שאתה מאשים."],"shut":["גם אתה לא כתבת.","תבדוק את הקבוצה.","מי שלא כותב, לא נשכח. הוא פשוט לא כותב."]}},{"id":"without","e":"🍻","t":"מה, יצאתם בלעדיי?","s":{"flip":["יצאנו? חיכינו לך שעה וחצי. אז מי יצא בלעדי מי?","אמרת 'אני יוצא' ולא יצאת. למה אנחנו צריכים לחכות?","כמה פעמים אתה יצאת בלי להגיד לנו? בוא נספור."],"rcpt":["כתבת 'אני יוצא' כשעוד היית במקלחת.","כתבת '5 דקות ואני שם', והגעת אחרי 50.","הגעת, ישבת 20 דקות בטלפון, והלכת כי 'עייף'."],"fun":["חיכינו לך. בשלב מסוים גם המלצר התחיל לשאול איפה אתה.","אמרת 'אני יוצא' לפני שעה וחצי. חשבנו שאתה הולך ברגל מאילת.","שמרנו לך כיסא. הכיסא הגיע בזמן."],"exc":["חיכינו לך עד השעה שקבענו ועוד חצי שעה. זה יותר ממה שאתה מחכה לנו.","המקום נסגר, ולא יכולנו לחכות יותר.","שלחנו לך איפה אנחנו. יכולת להגיע."],"ko":["יצאנו 'בלעדיך' כי אתה כתבת 'אני יוצא' ועוד היית במקלחת.","אתה מאחר שעה ומתלונן שהתחילו בלעדיך?","מי שמאחר, לא מתלונן על מי שהתחיל."],"shut":["חיכינו. אתה לא הגעת.","תגיע בזמן.","מי שמאחר שעה, לא שואל שאלות."]}},{"id":"available","e":"⏰","t":"אני תמיד זמין ואתם לא","s":{"flip":["זמין? אתה זמין רק כשאף אחד לא צריך אותך.","אם אתה תמיד זמין, למה לא ענית לשיחה ביום שישי?","אתה זמין לסטוריז. לשיחות פחות."],"rcpt":["לא ענית לשיחה, אבל העלית סטורי 'משעמם לי' 2 דקות אחרי.","אמרת 'אני תמיד פנוי', וביטלת 3 פעמים בחודש.","'אני זמין, רק לא היום, וגם לא מחר'."],"fun":["אתה זמין 24/7. רק לא כשמתקשרים אליך.","הזמינות שלך כמו אינטרנט ברכבת: יש לפעמים.","אתה זמין כמו שירות לקוחות: מחכים הרבה, ובסוף לא עונים."],"exc":["אנחנו עובדים. זה לא אומר שאנחנו לא זמינים, זה אומר שיש לנו שעות.","ענינו כשהתפנינו. אתה ענית כשהתחשק לך.","לא היינו זמינים שעתיים. אתה לא היית זמין יומיים."],"ko":["אתה לא עונה לשיחות, ומעלה סטוריז באותו זמן. זה לא נקרא זמין.","אתה ביטלת 3 פעמים החודש, ואתה אומר שאתה תמיד זמין?","זמין זה לענות. תתחיל לענות."],"shut":["זמין זה לענות.","תבדוק את השיחות שלא ענית עליהן.","אתה לא זמין. אתה פשוט אומר שאתה זמין."]}},{"id":"excuses","e":"🎭","t":"אתם רק מחפשים תירוצים","s":{"flip":["אנחנו מחפשים תירוצים? 'הסוללה נגמרה', 'משהו צץ', 'נרדמתי'. של מי הרשימה הזאת?","כשאתה מבטל זה 'משהו צץ'. כשאנחנו לא יכולים זה 'תירוץ'. תסביר.","תבדוק כמה פעמים אתה ביטלת לפני שאתה מדבר על תירוצים."],"rcpt":["כתבת 'הסוללה מתה', ואז העלית 4 סטוריז.","ביטלת 20 דקות לפני בגלל 'משהו צץ'. המשהו היה פלייסטיישן.","'אני בדרך' אצלך אומר שעוד לא התלבשת."],"fun":["למדנו תירוצים ממך. אתה המורה.","יש לך מאגר תירוצים יותר גדול מספר טלפונים.","התירוץ הכי טוב שלך הוא להגיד שאנחנו מתרצים."],"exc":["זה לא תירוץ, זו סיבה. עבדנו עד מאוחר.","אמרנו לך מראש שלא נוכל. זה לא תירוץ, זה עדכון.","אתה מבטל בלי להגיד מראש. אנחנו אומרים מראש."],"ko":["אתה קורא לזה תירוץ כשזה מגיע מאיתנו, ו'משהו צץ' כשזה מגיע ממך.","מי שאומר 'הסוללה מתה' ומעלה סטוריז, לא יכול לדבר על תירוצים.","לפני שאתה מאשים אותנו בתירוצים, תסביר את הביטולים שלך."],"shut":["תבדוק את התירוצים שלך קודם.","זו סיבה, לא תירוץ.","אתה ביטלת יותר. סיימנו."]}},{"id":"nada","e":"🤷","t":"אתם לא זה","s":{"flip":["'אתם לא זה'? אתה לא עושה כלום, אז מה בדיוק אנחנו לא עושים?","אתה אומר 'אתם לא זה' על כל דבר. תגיד פעם אחת מה אתה כן עושה.","אנחנו לא זה? ומה אתה עושה בשביל החברות הזאת?"],"rcpt":["אתה אומר 'אתם לא זה', אבל אתה זה שלא עונה לשיחות.","אתה אומר 'אתם לא זה', ואז מבטל 20 דקות לפני.","אמרת 'אתם לא זה' גם כשהזמנו אותך ולא באת."],"fun":["אנחנו לא זה, אתה לא עונה. כל אחד והבעיה שלו.","'אתם לא זה' זה כל מה שיש לך? תפרט.","אנחנו לא זה, אבל אנחנו כן מגיעים. אתה?"],"exc":["לא עשינו את זה כי לא ידענו שזה חשוב לך. עכשיו אנחנו יודעים, ואתה עדיין לא אומר מה.","היינו עסוקים. זה לא אומר שאנחנו לא זה.","עשינו את זה, אתה פשוט לא ראית."],"ko":["אתה אומר 'אתם לא זה' כי אין לך טיעון אמיתי.","אם אתה רוצה שנהיה 'זה', תתחיל להיות זה בעצמך.","'אתם לא זה' זו לא ביקורת. זה סתם משפט."],"shut":["תגיד מה בדיוק.","ואתה כן?","משפט ריק. תביא עובדות."]}},{"id":"howru","e":"🩺","t":"אתם לא שואלים מה שלומי","s":{"flip":["ומתי אתה שאלת מה שלומנו? בוא נבדוק.","אתה רוצה שישאלו אותך, אבל אתה לא שואל אף אחד.","שאלנו. לא ענית. אז מי לא שואל?"],"rcpt":["שאלנו אותך מה שלומך בשבוע שעבר. ענית אחרי יומיים עם 'סבבה'.","שאלת 'מה קורה' רק כשהיית צריך טרמפ.","לא ענית כששאלנו, ועכשיו אתה אומר שלא שאלנו."],"fun":["שאלנו. השאלה עדיין מחכה לתשובה אצלך.","מה שלומך, תומר? הנה, שאלנו. עכשיו תענה.","אנחנו שואלים. אתה פשוט לא קורא."],"exc":["היה שבוע עמוס לכולנו. זה לא אומר שלא אכפת לנו.","שאלנו בקבוצה. תגלול למעלה.","חשבנו שהכל בסדר, כי לא כתבת כלום."],"ko":["אתה לא שואל אף אחד מה שלומו, ומתלונן שלא שואלים אותך.","שאלנו, ולא ענית. אל תגיד שלא שאלנו.","אם חשוב לך שישאלו, תתחיל לשאול בעצמך."],"shut":["שאלנו. לא ענית.","ואתה שאלת?","מה שלומך? עכשיו תור מישהו אחר."]}},{"id":"plan","e":"📅","t":"אף פעם לא סוגרים איתי תוכניות","s":{"flip":["סוגרים איתך. אתה זה שלא מאשר.","כמה תוכניות אתה סגרת איתנו? תספור.","אי אפשר לסגור איתך, כי אתה עונה 'אולי' על הכל."],"rcpt":["סגרנו איתך, ואתה שינית את המקום 3 פעמים ובסוף לא באת.","ענית 'אולי' ונעלמת עד שהתוכנית נגמרה.","סגרנו לשבת, ואתה ביטלת בשישי בלילה."],"fun":["לסגור איתך תוכנית זה כמו לסגור עסקה בלי חתימה.","אנחנו סוגרים, אתה פותח מחדש.","התוכנית סגורה. אתה פשוט לא הגעת לפתיחה."],"exc":["סגרנו עם מי שענה. אתה לא ענית.","ניסינו לסגור איתך, ולא קיבלנו תשובה ברורה.","התוכנית נסגרה ברגע האחרון, ואתה לא היית זמין."],"ko":["אי אפשר לסגור איתך, כי אתה מבטל אחרי שסוגרים.","אתה עונה 'אולי', ואז מתלונן שלא סוגרים איתך.","תאשר פעם אחת ותגיע, ואז תתלונן."],"shut":["תענה 'כן' פעם אחת.","סגרנו. אתה ביטלת.","מי שעונה 'אולי', לא סוגר כלום."]}}];
+const pick = (a, not) => {
+  const b = a.length > 1 && not !== undefined ? a.filter((x) => x !== not) : a;
+  return b[Math.floor(Math.random() * b.length)];
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const wa = (s) => "https://wa.me/?text=" + encodeURIComponent(s);
+const accents = ["#f43f5e", "#a855f7", "#22d3ee", "#fbbf24"];
+
+const state = {
+  tab: "main",
+  cat: null,
+  st: null,
+  ans: "",
+  q: "",
+  toast: "",
+  cnt: (() => { try { return JSON.parse(localStorage.getItem("tomer-cnt") || "{}"); } catch { return {}; } })(),
+  pop: ""
+};
+let toastT;
+let popT;
+
+const app = document.getElementById("app");
+
+function say(s) {
+  state.toast = s;
+  render();
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { state.toast = ""; render(); }, 1800);
+}
+function copyText(s) {
+  const ok = () => say("הועתק");
+  const fb = (t) => {
+    const ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;font-size:16px;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); ok(); }
+    catch { say("ההעתקה נכשלה, תסמן ידנית"); }
+    ta.remove();
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(ok, () => fb(s));
+    else fb(s);
+  } catch { fb(s); }
+}
+function plus(id) {
+  const n = Object.assign({}, state.cnt, { [id]: (state.cnt[id] || 0) + 1 });
+  state.cnt = n;
+  try { localStorage.setItem("tomer-cnt", JSON.stringify(n)); } catch {}
+  state.pop = id;
+  render();
+  clearTimeout(popT);
+  popT = setTimeout(() => { state.pop = ""; render(); }, 420);
+}
+function choose(cat, st) {
+  state.st = st;
+  state.ans = pick(cat.s[st.k]);
+  render();
+  try { window.scrollTo(0, 0); } catch {}
+}
+function results() {
+  const s = state.q.trim();
+  if (!s) return [];
+  const o = [];
+  CATS.forEach((c) => STRATS.forEach((x) => c.s[x.k].forEach((a) => {
+    if (a.includes(s) || c.t.includes(s)) o.push({ c, st: x, s: a });
+  })));
+  return o;
+}
+function actions(s, more) {
+  const moreBtn = more ? '<button type="button" class="btn more" data-act="more">🔀 עוד אחת</button>' : "";
+  return '<div class="actions"><button type="button" class="btn copy" data-act="copy" data-text="' + esc(s) + '">📋 העתק</button><a class="btn wa" href="' + esc(wa(s)) + '">שלח בוואטסאפ</a>' + moreBtn + "</div>";
+}
+function render() {
+  const qEl = document.getElementById("q");
+  const focused = !!(qEl && document.activeElement === qEl);
+  const selStart = focused ? qEl.selectionStart : null;
+  const selEnd = focused ? qEl.selectionEnd : null;
+  const tab = state.tab;
+  const cnt = state.cnt;
+  let body = "";
+  body += '<div class="hero"><h1>🛡️ מערכת ההגנה נגד תומר</h1><p class="sub">תשובות מוכנות לכל מה שתומר אומר</p></div>';
+  body += '<div class="tabs" role="tablist">';
+  body += '<button type="button" role="tab" class="btn tab ' + (tab === "main" ? "on" : "off") + '" aria-selected="' + (tab === "main") + '" data-act="tab" data-tab="main">🚨 תשובות</button>';
+  body += '<button type="button" role="tab" class="btn tab ' + (tab === "more" ? "on" : "off") + '" aria-selected="' + (tab === "more") + '" data-act="tab" data-tab="more">🔍 חיפוש ומונים</button>';
+  body += "</div>";
+
+  if (tab === "main" && !state.cat) {
+    body += '<div class="prompt">מה תומר אמר עכשיו?</div>';
+    CATS.forEach((c, i) => {
+      body += '<button type="button" class="big" style="--accent:' + accents[i % 4] + '" data-act="cat" data-id="' + esc(c.id) + '"><span class="emo">' + c.e + '</span><span>"' + esc(c.t) + '"</span></button>';
+    });
+  }
+
+  if (tab === "main" && state.cat && !state.st) {
+    const cat = state.cat;
+    body += '<button type="button" class="btn back" data-act="back-cats">→ חזרה למה שהוא אמר</button>';
+    body += '<div class="card quote">תומר: <b>"' + esc(cat.t) + '"</b></div>';
+    body += '<div class="prompt">איך יוצאים מזה?</div>';
+    STRATS.forEach((s) => {
+      body += '<button type="button" class="big" style="--accent:' + s.col + '" data-act="strat" data-k="' + s.k + '"><span class="emo">' + s.e + "</span><span>" + esc(s.t) + "</span></button>";
+    });
+  }
+
+  if (tab === "main" && state.cat && state.st) {
+    const cat = state.cat;
+    const st = state.st;
+    const popped = state.pop === cat.id ? " pop" : "";
+    body += '<button type="button" class="btn back" data-act="back-strats">→ חזרה לאפשרויות</button>';
+    body += '<div class="meta">תומר: "' + esc(cat.t) + '"</div>';
+    body += '<div class="strat" style="color:' + st.col + '">' + st.e + " " + esc(st.t) + "</div>";
+    body += '<div class="card answer" style="--accent:' + st.col + '">' + esc(state.ans) + "</div>";
+    body += actions(state.ans, true);
+    body += '<div class="row">';
+    body += '<button type="button" class="btn plus' + popped + '" data-act="plus" data-id="' + esc(cat.id) + '">תומר שוב אמר את זה +1 (' + (cnt[cat.id] || 0) + ")</button>";
+    body += '<button type="button" class="btn ghost" data-act="home">להתחלה</button>';
+    body += "</div>";
+  }
+
+  if (tab === "more") {
+    const res = results();
+    body += '<input id="q" class="search" value="' + esc(state.q) + '" placeholder="🔍 חיפוש: התקשרת, סטורי, ביטלת..." autocomplete="off">';
+    if (state.q.trim()) {
+      body += '<div class="card"><div style="font-weight:700;margin-bottom:4px">' + (res.length ? res.length + " תוצאות" : "אין תוצאות") + "</div>";
+      res.forEach((x) => {
+        body += '<div class="hit" style="--accent:' + x.st.col + '">';
+        body += '<div class="tag" style="color:' + x.st.col + '">' + x.c.e + ' "' + esc(x.c.t) + '" · ' + x.st.e + " " + esc(x.st.t) + "</div>";
+        body += '<div class="line">' + esc(x.s) + "</div>";
+        body += actions(x.s, false);
+        body += "</div>";
+      });
+      body += "</div>";
+    }
+    const board = CATS.slice().sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0));
+    const max = Math.max(1, ...CATS.map((c) => cnt[c.id] || 0));
+    body += '<div class="card"><div class="board-title">📊 מדד התלונות</div>';
+    board.forEach((c, i) => {
+      const n = cnt[c.id] || 0;
+      const popped = state.pop === c.id;
+      body += '<div style="margin:10px 0"><div class="brow">';
+      body += '<span class="rank">' + (i === 0 && n > 0 ? "🏆" : String(i + 1)) + "</span>";
+      body += '<span class="name">' + c.e + " " + esc(c.t) + "</span>";
+      body += '<span class="num' + (popped ? " popnum" : "") + '">' + n + "</span>";
+      body += '<button type="button" class="btn plus tiny' + (popped ? " pop" : "") + '" data-act="plus" data-id="' + esc(c.id) + '">+1</button>';
+      body += '</div><div class="track"><div class="fill" style="width:' + (n / max * 100) + '%"></div></div></div>';
+    });
+    body += '<div class="note">הספירה נשמרת רק במכשיר שלך.</div></div>';
+  }
+
+  if (state.toast) body += '<div class="toast" role="status">' + esc(state.toast) + "</div>";
+  app.innerHTML = body;
+  if (focused) {
+    const el = document.getElementById("q");
+    if (el) {
+      el.focus();
+      try { el.setSelectionRange(selStart, selEnd); } catch {}
+    }
+  }
+}
+
+app.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === "tab") { state.tab = el.dataset.tab; render(); return; }
+  if (act === "cat") {
+    state.cat = CATS.find((c) => c.id === el.dataset.id) || null;
+    state.st = null;
+    render();
+    try { window.scrollTo(0, 0); } catch {}
+    return;
+  }
+  if (act === "strat") {
+    const st = STRATS.find((s) => s.k === el.dataset.k);
+    if (state.cat && st) choose(state.cat, st);
+    return;
+  }
+  if (act === "back-cats") { state.cat = null; render(); return; }
+  if (act === "back-strats") { state.st = null; render(); return; }
+  if (act === "home") { state.cat = null; state.st = null; render(); try { window.scrollTo(0, 0); } catch {} return; }
+  if (act === "more") {
+    if (state.cat && state.st) state.ans = pick(state.cat.s[state.st.k], state.ans);
+    render();
+    return;
+  }
+  if (act === "copy") { copyText(el.dataset.text || ""); return; }
+  if (act === "plus") { plus(el.dataset.id); return; }
+});
+app.addEventListener("input", (e) => {
+  if (e.target.id !== "q") return;
+  state.q = e.target.value;
+  render();
+});
+render();
+</script>
+</body>
+</html>
